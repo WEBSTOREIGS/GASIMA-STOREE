@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IKIYGASIMA STORE - MATANG COMPONENT V4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark-core: #000000;
+            --bg-card-node: rgba(10, 10, 13, 0.95);
+            --bg-input-node: #111115;
+            --crimson-red: #ff1e27;
+            --crimson-gradient: linear-gradient(135deg, #ff1e27 0%, #800003 100%);
+            --text-clean-white: #ffffff;
+            --text-muted-gray: #a3a3ac;
+            --border-crimson-glow: 1px solid rgba(255, 30, 39, 0.4);
+            --box-glow-shadow: 0 0 20px rgba(255, 30, 39, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark-core);
+            color: var(--text-clean-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .hidden-system-layer {
+            display: none !important;
+        }
+
+        /* --- LOADING ENGINE --- */
+        .master-loading-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .loading-bg-video-node {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(55%);
+        }
+
+        .loading-glass-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            background: rgba(0, 0, 0, 0.15) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 30, 39, 0.6);
+            border-radius: 24px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(255, 30, 39, 0.3);
+        }
+
+        .profile-image-loader-node {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            border: 3px solid var(--crimson-red);
+            object-fit: cover;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 0 20px var(--crimson-red);
+            display: block;
+        }
+        .loading-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin: 25px 0 16px 0;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .loading-bar-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--crimson-gradient);
+            box-shadow: 0 0 12px var(--crimson-red);
+            transition: width 0.08s linear;
+        }
+
+        .typing-cursor-node::after {
+            content: '|';
+            animation: blinkCursorEffect 0.7s infinite;
+        }
+
+        @keyframes blinkCursorEffect {
+            50% { opacity: 0; }
+        }
+
+        /* --- WELCOME REGISTRATION GATE --- */
+        .gate-input-style-node {
+            width: 100%;
+            padding: 15px;
+            background: rgba(10, 10, 13, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            text-align: center;
+            margin: 18px 0;
+            transition: all 0.3s;
+        }
+
+        .gate-input-style-node:focus {
+            border-color: var(--crimson-red);
+            box-shadow: 0 0 12px rgba(255, 30, 39, 0.4);
+        }
+
+        .gate-core-action-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--crimson-gradient);
+            border: none;
+            border-radius: 12px;
+            color: var(--text-clean-white);
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 30, 39, 0.3);
+            transition: all 0.2s;
+        }
+
+        .gate-core-action-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* --- DASHBOARD SHELL --- */
+        .main-application-shell-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: url('baigron2.jpeg') no-repeat center top;
+            background-size: cover;
+            background-attachment: fixed;
+            position: relative;
+            padding-bottom: 95px;
+        }
+        /* --- HEADER NAVIGATION --- */
+        .application-top-navbar {
+            width: 100%;
+            padding: 18px 16px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .hamburger-icon-node-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger-icon-node-trigger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: var(--text-clean-white);
+            border-radius: 2px;
+        }
+
+        /* --- PROFILE BANNER (rt.mp4) --- */
+        .profile-system-banner-box {
+            width: calc(100% - 32px);
+            margin: 16px auto;
+            height: 190px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            border: var(--border-crimson-glow);
+            box-shadow: var(--box-glow-shadow);
+        }
+
+        .profile-rendered-video-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .profile-dimmer-glass-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.95));
+            z-index: 2;
+        }
+
+        .profile-foreground-elements-flex {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .profile-avatar-jpeg-node {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            border: 3px solid var(--crimson-red);
+            object-fit: cover;
+            box-shadow: 0 0 15px var(--crimson-red);
+            margin-bottom: 8px;
+        }
+
+        .profile-client-username-display {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-clean-white);
+            text-shadow: 0 2px 5px #000;
+        }
+
+        /* --- 5 TOGEL NAVIGATION --- */
+        .horizontal-toggle-navigation-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            padding: 0 10px;
+            margin-bottom: 16px;
+        }
+
+        .toggle-navigation-action-btn {
+            padding: 10px 2px;
+            background: rgba(10, 10, 13, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted-gray);
+            border-radius: 6px;
+            font-size: 0.58rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .toggle-navigation-action-btn.active-tab-state {
+            background: var(--crimson-gradient);
+            color: var(--text-clean-white);
+            border-color: var(--crimson-red);
+            box-shadow: 0 0 8px rgba(255, 30, 39, 0.35);
+        }
+
+        /* --- SHOPEE GRID LAYOUT --- */
+        .shopee-layout-products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 16px 20px 16px;
+        }
+
+        .shopee-product-item-card {
+            background: rgba(10, 10, 13, 0.95);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-image-container-jpeg-main {
+            width: 100%;
+            height: 110px;
+            background: url('produk.jpeg') no-repeat center center;
+            background-size: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .product-image-container-jpeg-lote {
+            width: 100%;
+            height: 110px;
+            background: url('lote.jpeg') no-repeat center center;
+            background-size: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .product-title-string-node {
+            font-size: 0.8rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--text-clean-white);
+            height: 2.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .product-price-string-node {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--crimson-red);
+            margin-bottom: 10px;
+        }
+
+        .quantity-controller-flex-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-input-node);
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .quantity-math-action-btn {
+            background: none;
+            border: none;
+            color: var(--text-clean-white);
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+        }
+
+        .grid-section-header-divider {
+            grid-column: span 2;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--crimson-red);
+            padding: 12px 0 4px 0;
+            border-bottom: 2px solid var(--crimson-red);
+            margin-bottom: 8px;
+        }
+
+        /* --- SIDEBAR DRAWER WITH baigron.jpeg --- */
+        .sidebar-panel-drawer-container {
+            position: fixed;
+            top: 0; left: -310px; width: 310px; height: 100%;
+            background: url('baigron.jpeg') no-repeat center center;
+            background-size: cover;
+            z-index: 2000;
+            transition: left 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+            border-right: var(--border-crimson-glow);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-panel-drawer-container.sidebar-active-view {
+            left: 0;
+        }
+
+        .sidebar-mask-darkener-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.94);
+            z-index: -1;
+        }
+
+        .sidebar-scrollable-content-wrapper {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-scrollable-content-wrapper::-webkit-scrollbar { width: 0; }
+
+        /* ACCORDION TRIGGER STYLE */
+        .sidebar-accordion-trigger {
+            width: 100%;
+            padding: 14px;
+            background: rgba(20, 20, 25, 0.9);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            color: var(--text-clean-white);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-accordion-trigger::after {
+            content: '▼';
+            font-size: 0.65rem;
+            color: var(--crimson-red);
+            transition: transform 0.2s;
+        }
+
+        .sidebar-accordion-trigger.panel-open::after {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-accordion-content-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease-out;
+            background: rgba(5, 5, 8, 0.95);
+            border-radius: 0 0 10px 10px;
+            margin-top: -4px;
+            border-x: 1px solid rgba(255,255,255,0.04);
+        }
+
+        /* --- MODAL DISPLAY WINDOWS --- */
+        .modal-view-global-backdrop {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(4px);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-inner-card-container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-card-node);
+            border: var(--border-crimson-glow);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            box-shadow: var(--box-glow-shadow);
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== 1. MASTER LOADING SYSTEM LAYER (TRUE TRANSPARENT SCREEN) ==================== -->
+    <div id="master-loading-screen" class="master-loading-overlay">
+        <video id="loading-video-engine" class="loading-bg-video-node" loop muted playsinline>
+            <source src="loading.mp4" type="video/mp4">
+        </video>
+        
+        <div class="loading-glass-card">
+            <img src="PFP.jpeg" class="profile-image-loader-node" alt="IKIY GASIMA PFP" onerror="this.src='https://via.placeholder.com/150/000/fff?text=PFP';">
+            
+            <h3 style="font-weight: 800; font-size: 1.3rem; letter-spacing: 1px;">WELCOME TO</h3>
+            <h2 style="font-weight: 900; font-size: 1.6rem; color: var(--crimson-red); text-shadow: 0 0 10px rgba(255,30,39,0.5); margin-bottom: 4px;">IKIYGASIMA STORE</h2>
+            <p style="font-size: 0.7rem; color: var(--text-muted-gray); text-transform: uppercase; letter-spacing: 2px;">HALLO SEMUA ENJOY FOR ORDER</p>
+            
+            <div class="loading-bar-container">
+                <div id="loading-progress-bar-fill" class="loading-bar-progress-fill"></div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; font-size: 0.75rem; font-family: monospace; color: #fff; font-weight:700; min-height:1.2rem;">
+                <span id="loading-status-string-node" class="typing-cursor-node">Inisialisasi sistem...</span>
+            </div>
+            <div id="loading-percentage-numeric-node" style="font-size: 0.65rem; color: var(--text-muted-gray); margin-top: 4px; font-family: monospace;">0%</div>
+            
+            <button id="loading-continue-btn" class="gate-core-action-btn hidden-system-layer" style="margin-top: 20px;" onclick="advanceFromLoadingToRegistrationStage()">Lanjut</button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. REGISTRATION GATE SYSTEM LAYER ==================== -->
+    <div id="registration-gate-screen" class="master-loading-overlay hidden-system-layer">
+        <div class="loading-glass-card">
+            <h2 style="font-weight:900; font-size:1.4rem; text-transform:uppercase;">Masukan <span style="color:var(--crimson-red);">Nama Anda</span></h2>
+            <p style="font-size:0.75rem; color:var(--text-muted-gray); margin-top:4px;">Identitas Anda akan disinkronisasikan ke sistem profil utama.</p>
+            
+            <input type="text" id="client-system-name-input" class="gate-input-style-node" placeholder="Ketik nama lengkap Anda...">
+            
+            <button class="gate-core-action-btn" onclick="processNameRegistrationAndShowInstructions()">Lanjut</button>
+        </div>
+    </div>
+
+    <!-- ==================== 3. INSTRUCTIONS PANDUAN LAYER ==================== -->
+    <div id="instructions-gate-screen" class="master-loading-overlay hidden-system-layer">
+        <div class="loading-glass-card" style="text-align: left;">
+            <h2 style="font-weight:900; font-size:1.3rem; text-align:center; margin-bottom: 12px;">Welcome, <span id="welcome-username-placeholder" style="color:var(--crimson-red);">Client</span>!</h2>
+            <h4 style="font-size:0.8rem; font-weight:800; color:var(--crimson-red); text-transform:uppercase; margin-bottom:6px;">Tata Cara Pemakaian Web IKIYGASIMA STORE:</h4>
+            <ul style="font-size:0.75rem; color:var(--text-muted-gray); padding-left:16px; display:flex; flex-direction:column; gap:6px; line-height:1.5; margin-bottom:20px;">
+                <li>Gunakan 5 Togel Menu atas untuk berbelanja produk map Roblox & SMM.</li>
+                <li>Pada produk bertanda <b>(+/-)</b>, total harga akan terhitung otomatis saat ditambahkan.</li>
+                <li>Pilih opsi pengerjaan via <b>Login / Share Link</b> pada form detail transaksi.</li>
+                <li>Dapatkan prioritas pengerjaan instan dengan mengaktifkan fitur antrian <b>Fastrack</b>.</li>
+                <li>Gunakan menu garis tiga untuk mengakses sistem drop-down pengaduan rapi.</li>
+            </ul>
+            <button class="gate-core-action-btn" onclick="launchMainApplicationCoreSystem()">Buka Dashboard Utama</button>
+        </div>
+    </div>
+    <!-- ==================== 4. CORE APPLICATION CONTEXT SHELL ==================== -->
+    <div class="main-application-shell-container">
+        
+        <header class="application-top-navbar">
+            <button class="hamburger-icon-node-trigger" onclick="handleSidebarDrawerAction(true)">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.5px;">
+                IKIY GASIMA <span style="color:var(--crimson-red);">STORE</span>
+            </div>
+            <div style="width:24px;"></div>
+        </header>
+
+        <!-- BANNER PROFIL DENGAN VIDEO rt.mp4 & TYPING EFFECT LIVE DI BAWAH NAMA -->
+        <div class="profile-system-banner-box">
+            <video class="profile-rendered-video-bg" autoplay loop muted playsinline>
+                <source src="rt.mp4" type="video/mp4">
+            </video>
+            <div class="profile-dimmer-glass-layer"></div>
+            <div class="profile-foreground-elements-flex">
+                <img src="PFP.jpeg" class="profile-avatar-jpeg-node" alt="PFP" onerror="this.src='https://via.placeholder.com/150/000/fff?text=PFP';">
+                <div id="profile-display-username-string" class="profile-client-username-display">Guest Client</div>
+                <div id="profile-typing-status-subnode" class="typing-cursor-node" style="font-size:0.65rem; color:var(--crimson-red); font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-top:2px; min-height: 10px;"></div>
+            </div>
+        </div>
+
+        <!-- 5 COLUMNS HORIZONTAL NAVIGATION TOGGLE SYSTEM -->
+        <div class="horizontal-toggle-navigation-grid">
+            <button id="nav-btn-menu" class="toggle-navigation-action-btn active-tab-state" onclick="handleTabSwitchingOperations('menu')">MENU</button>
+            <button id="nav-btn-smm" class="toggle-navigation-action-btn" onclick="handleTabSwitchingOperations('smm')">SMM</button>
+            <button id="nav-btn-testi" class="toggle-navigation-action-btn" onclick="handleTabSwitchingOperations('testi')">TESTI</button>
+            <button id="nav-btn-progres" class="toggle-navigation-action-btn" onclick="handleTabSwitchingOperations('progres')">PROGRES</button>
+            <button id="nav-btn-riwayat" class="toggle-navigation-action-btn" onclick="handleTabSwitchingOperations('riwayat')">RIWAYAT</button>
+        </div>
+
+        <!-- ==================== CONTENT VIEWPORT: TOGEL TAB MENU UTAMA ==================== -->
+        <div id="viewport-tab-menu" class="application-tab-content-renderer">
+            <div class="shopee-layout-products-grid">
+                
+                <!-- MENU UTAMA MAP ROBLOX (MENGGUNAKAN produk.jpeg) -->
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-main"></div>
+                    <div class="product-title-string-node">MOUNT 5 CP Premium Map Setup Script Base</div>
+                    <div class="product-price-string-node">Rp 250.000</div>
+                    <div class="quantity-controller-flex-container">
+                        <button class="quantity-math-action-btn" onclick="handleQuantityCalculationDelta(-1)">-</button>
+                        <span id="quantity-display-mount-node" style="font-size:0.85rem; font-weight:900;">1</span>
+                        <button class="quantity-math-action-btn" onclick="handleQuantityCalculationDelta(1)">+</button>
+                    </div>
+                    <button class="gate-core-action-btn" style="padding:10px; font-size:0.75rem;" onclick="openCheckoutProcessSheet('MOUNT 5 CP', 250000, true)">Pesan Sekarang</button>
+                </div>
+
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-main"></div>
+                    <div class="product-title-string-node">CLUB MEWAH STAR Premium Map Edition Request</div>
+                    <div class="product-price-string-node">Rp 300.000</div>
+                    <div style="height:34px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:var(--text-muted-gray); font-weight:700; text-transform:uppercase;">Kuantitas Tetap</div>
+                    <button class="gate-core-action-btn" style="padding:10px; font-size:0.75rem;" onclick="openCheckoutProcessSheet('CLUB MEWAH STAR', 300000, false)">Pesan Sekarang</button>
+                </div>
+
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-main"></div>
+                    <div class="product-title-string-node">HANGOUT star Special Map Script Build</div>
+                    <div class="product-price-string-node">Rp 300.000</div>
+                    <div style="height:34px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:var(--text-muted-gray); font-weight:700; text-transform:uppercase;">Kuantitas Tetap</div>
+                    <button class="gate-core-action-btn" style="padding:10px; font-size:0.75rem;" onclick="openCheckoutProcessSheet('HANGOUT star', 300000, false)">Pesan Sekarang</button>
+                </div>
+
+                <!-- MENU JASA LAINNYA (MENGGUNAKAN KHUSUS BACKGROUND lote.jpeg) -->
+                <div class="grid-section-header-divider">🛠️ Jasa & Pembuatan Model</div>
+
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-lote"></div>
+                    <div class="product-title-string-node" style="height:auto; margin-bottom:4px;">Buat Model 3D Aset</div>
+                    <div class="product-price-string-node" style="margin-bottom:8px;">Rp 35.000</div>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="openCheckoutProcessSheet('Buat Model 3D', 35000, false)">Beli</button>
+                </div>
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-lote"></div>
+                    <div class="product-title-string-node" style="height:auto; margin-bottom:4px;">Buat Sistem Skrip</div>
+                    <div class="product-price-string-node" style="margin-bottom:8px;">Rp 20.000</div>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="openCheckoutProcessSheet('Buat Sistem Skrip', 20000, false)">Beli</button>
+                </div>
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-lote"></div>
+                    <div class="product-title-string-node" style="height:auto; margin-bottom:4px;">Fix Bug Tampilan Langit Only</div>
+                    <div class="product-price-string-node" style="margin-bottom:8px;">Rp 10.000</div>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="openCheckoutProcessSheet('Fix Bug Tampilan Langit', 10000, false)">Beli</button>
+                </div>
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-lote"></div>
+                    <div class="product-title-string-node" style="height:auto; margin-bottom:4px;">Fix Backdoor System Clear</div>
+                    <div class="product-price-string-node" style="margin-bottom:8px;">Rp 10.000</div>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="openCheckoutProcessSheet('Fix Backdoor', 10000, false)">Beli</button>
+                </div>
+            </div>
+        </div>
+        <!-- ==================== CONTENT VIEWPORT: TOGEL TAB SMM INSTAGRAM ==================== -->
+        <div id="viewport-tab-smm" class="application-tab-content-renderer hidden-system-layer">
+            <div class="shopee-layout-products-grid">
+                <div class="grid-section-header-divider">🚀 PANEL SMM INSTAGRAM PRO</div>
+                
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-lote"></div>
+                    <div class="product-title-string-node">100 Followers Instagram Aktif</div>
+                    <div class="product-price-string-node">Rp 10.000</div>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="openCheckoutProcessSheet('100 Followers IG', 10000, false)">Order SMM</button>
+                </div>
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-lote"></div>
+                    <div class="product-title-string-node">500 Followers Instagram Aktif</div>
+                    <div class="product-price-string-node">Rp 30.000</div>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="openCheckoutProcessSheet('500 Followers IG', 30000, false)">Order SMM</button>
+                </div>
+                <div class="shopee-product-item-card">
+                    <div class="product-image-container-jpeg-lote"></div>
+                    <div class="product-title-string-node">1 Juta Views Video Reels Viral</div>
+                    <div class="product-price-string-node">Rp 100.000</div>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="openCheckoutProcessSheet('1jt Views IG Reels', 100000, false)">Order SMM</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CONTENT VIEWPORT: TOGEL TAB TESTIMONI MAP YANG SUDAH JADI ==================== -->
+        <div id="viewport-tab-testi" class="application-tab-content-renderer hidden-system-layer" style="padding: 0 16px;">
+            <div style="font-size:0.85rem; font-weight:800; border-left:3px solid var(--crimson-red); padding-left:8px; margin-bottom:14px; text-transform:uppercase; color:var(--crimson-red);">Galeri Map Hasil Buatan Owner Jadi</div>
+            
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; max-height:65vh; overflow-y:auto; padding-bottom:20px;">
+                <!-- MERENDER SINKRONIS testi1.jpeg - testi17.jpeg SEBAGAI PREVIEW MAP JADI -->
+                <script>
+                    for(let i=1; i<=17; i++) {
+                        document.write(`
+                            <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); padding:8px; border-radius:10px; text-align:center;">
+                                <img src="testi${i}.jpeg" style="width:100%; height:130px; object-fit:cover; border-radius:6px;" alt="Map Built ${i}" onerror="this.src='https://via.placeholder.com/150/111/fff?text=Map+Built+${i}';">
+                                <span style="font-size:0.65rem; color:#fff; display:block; margin-top:6px; font-weight:700;">Premium Map Project #${i}</span>
+                            </div>
+                        `);
+                    }
+                </script>
+            </div>
+        </div>
+
+        <!-- ==================== CONTENT VIEWPORT: TAB PROGRES ==================== -->
+        <div id="viewport-tab-progres" class="application-tab-content-renderer hidden-system-layer" style="padding: 16px;">
+            <div style="font-size:0.85rem; font-weight:800; border-left:3px solid var(--crimson-red); padding-left:8px; margin-bottom:14px; text-transform:uppercase;">Monitor Antrian Pengerjaan</div>
+            <div id="progres-list-render-root" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+
+        <!-- ==================== CONTENT VIEWPORT: TAB RIWAYAT ==================== -->
+        <div id="viewport-tab-riwayat" class="application-tab-content-renderer hidden-system-layer" style="padding: 16px;">
+            <div style="font-size:0.85rem; font-weight:800; border-left:3px solid var(--crimson-red); padding-left:8px; margin-bottom:14px; text-transform:uppercase;">Arsip Riwayat Transaksi Done</div>
+            <div id="riwayat-list-render-root" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+    </div>
+    <!-- ==================== SIDEBAR COMPONENT PANEL (baigron.jpeg) ==================== -->
+    <div id="sidebar-dimmer-mask" class="master-loading-overlay" style="background:rgba(0,0,0,0.6); display:none; z-index:1999;" onclick="handleSidebarDrawerAction(false)"></div>
+    
+    <div id="application-sidebar-drawer-panel" class="sidebar-panel-drawer-container">
+        <div class="sidebar-mask-darkener-layer"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.08);">
+            <span style="font-weight:900; font-size:1.1rem; letter-spacing:0.5px;">IKIY GASIMA <span style="color:var(--crimson-red);">STORE</span></span>
+            <button style="background:none; border:none; color:#fff; font-size:1.1rem; cursor:pointer;" onclick="handleSidebarDrawerAction(false)">✕</button>
+        </div>
+        
+        <div class="sidebar-scrollable-content-wrapper">
+            <!-- SOCIAL OUTSIDE LINKS -->
+            <button class="sidebar-accordion-trigger" style="background:rgba(255,255,255,0.03);" onclick="window.open('https://www.tiktok.com/@ikiyxsd1', '_blank')">📱 Profile TikTok Owner (ikiyxsd1)</button>
+            <button class="sidebar-accordion-trigger" style="background:rgba(255,255,255,0.03);" onclick="window.open('https://whatsapp.com/channel/0029Vb7lJE91SWt1siiU4p34', '_blank')">📢 Saluran Testimoni Resmi</button>
+            
+            <!-- MENU BUAT WEB -->
+            <button class="sidebar-accordion-trigger" onclick="toggleAccordionMenuPanel(this, 'accordion-buat-web')">🌐 Menu Buat Jasa Website</button>
+            <div id="accordion-buat-web" class="sidebar-accordion-content-panel">
+                <div style="padding:12px; display:flex; flex-direction:column; gap:8px;">
+                    <p style="font-size:0.75rem; color:var(--text-muted-gray);">Pesan Landing Page, Portofolio, atau Marketplace Store kustom eksklusif buatan Ikiy Gasima.</p>
+                    <button class="gate-core-action-btn" style="padding:10px; font-size:0.75rem;" onclick="handleSidebarDrawerAction(false); openCheckoutProcessSheet('Jasa Buat Website Premium', 150000, false)">Order Jasa Web</button>
+                </div>
+            </div>
+
+            <!-- DROP-DOWN REPORT KENDALA -->
+            <button class="sidebar-accordion-trigger" onclick="toggleAccordionMenuPanel(this, 'accordion-report-kendala')">⚠️ Report Kendala Pemesanan</button>
+            <div id="accordion-report-kendala" class="sidebar-accordion-content-panel">
+                <div style="padding:12px;">
+                    <textarea id="issue-report-textarea" class="gate-input-style-node" style="height:65px; font-size:0.8rem; padding:8px; text-align:left; margin:0 0 10px 0; resize:none;" placeholder="Tuliskan kendala orderan anda..."></textarea>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="triggerWhatsAppIssueReportPipeline()">Kirim Kendala</button>
+                </div>
+            </div>
+
+            <!-- DROP-DOWN REPORT PENIPUAN STORE LAIN -->
+            <button class="sidebar-accordion-trigger" onclick="toggleAccordionMenuPanel(this, 'accordion-report-penipu')">🚨 Report Penipuan Store Lain</button>
+            <div id="accordion-report-penipu" class="sidebar-accordion-content-panel">
+                <div style="padding:12px;">
+                    <input type="text" id="scam-store-name-input" class="gate-input-style-node" style="padding:8px; font-size:0.8rem; margin:0 0 6px 0;" placeholder="Nama Store Penipu">
+                    <textarea id="scam-chronology-textarea" class="gate-input-style-node" style="height:60px; font-size:0.8rem; padding:8px; text-align:left; margin:0 0 6px 0; resize:none;" placeholder="Spesifikasi kronologi kejadian..."></textarea>
+                    <span style="font-size:0.58rem; color:var(--text-muted-gray); display:block; margin-bottom:8px; font-weight:700;">*Note: Sertakan bukti ss di wa nanti</span>
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="triggerWhatsAppScamReportPipeline()">Kirim Laporan</button>
+                </div>
+            </div>
+
+            <!-- DROP-DOWN BALAS DENDAM -->
+            <button class="sidebar-accordion-trigger" onclick="toggleAccordionMenuPanel(this, 'accordion-balas-dendam')">⚡ Menu Balas Dendam Store</button>
+            <div id="accordion-balas-dendam" class="sidebar-accordion-content-panel">
+                <div style="padding:12px;">
+                    <input type="number" id="revenge-target-phone" class="gate-input-style-node" style="padding:8px; font-size:0.8rem; margin:0 0 6px 0;" placeholder="Masukan No Target">
+                    <input type="text" id="revenge-payload-message" class="gate-input-style-node" style="padding:8px; font-size:0.8rem; margin:0 0 6px 0;" placeholder="Pesan Kebencian">
+                    <input type="text" id="revenge-hate-reason" class="gate-input-style-node" style="padding:8px; font-size:0.8rem; margin:0 0 10px 0;" placeholder="Alasan Membenci Target">
+                    <button class="gate-core-action-btn" style="padding:8px; font-size:0.7rem;" onclick="triggerWhatsAppRevengePipeline()">Kirim Semua Laporan</button>
+                </div>
+            </div>
+
+            <!-- DROP-DOWN DISCORD -->
+            <button class="sidebar-accordion-trigger" onclick="toggleAccordionMenuPanel(this, 'accordion-discord')">💬 Saluran Discord Resmi</button>
+            <div id="accordion-discord" class="sidebar-accordion-content-panel">
+                <div style="padding:12px; text-align:center;">
+                    <div id="discord-string-tag" style="background:var(--bg-input-node); padding:8px; font-size:0.8rem; border-radius:6px; margin-bottom:8px; font-weight:800; border:1px dashed rgba(255,255,255,0.1);">ikiyxsdd</div>
+                    <button class="gate-core-action-btn" style="padding:6px; font-size:0.65rem; background:linear-gradient(135deg, #5865F2 0%, #404eed 100%);" onclick="copyDiscordUsernameTagToClipboard()">Salin Username Discord</button>
+                </div>
+            </div>
+
+            <!-- SYSTEM LOGOUT BUTTON -->
+            <button class="sidebar-accordion-trigger" style="margin-top:15px; background:rgba(255,30,39,0.1); border-color:rgba(255,30,39,0.2);" onclick="executeSystemLogoutPipeline()">🚪 Keluar / Logout Akun</button>
+        </div>
+        
+        <!-- WATERMARK SINKRONIS DI BAWAH PANEL DRAWER -->
+        <div style="font-size:0.72rem; font-weight:800; color:var(--text-muted-gray); text-align:center; padding-top:12px; letter-spacing:1px; text-transform:uppercase; border-top:1px solid rgba(255,255,255,0.05);">by ikiy gasima</div>
+    </div>
+
+    <!-- ==================== 5. BILLING CHECKOUT MODAL DISPLAY ==================== -->
+    <div id="checkout-sheet-modal-backdrop" class="modal-view-global-backdrop">
+        <div class="modal-inner-card-container">
+            <button style="position:absolute; top:14px; right:14px; background:none; border:none; color:#fff; font-size:1.1rem; cursor:pointer;" onclick="closeCheckoutProcessSheet()">✕</button>
+            <h3 id="checkout-modal-title-node" style="font-size:1.1rem; font-weight:900; margin-bottom:16px; color:var(--crimson-red);">Checkout Transaksi</h3>
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.68rem; font-weight:800; text-transform:uppercase; display:block; margin-bottom:4px;">Nama Terdaftar</label>
+                <input type="text" id="checkout-autofill-client-name" class="gate-input-style-node" style="margin:0; text-align:left; font-size:0.85rem; padding:10px;" readonly>
+            </div>
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.68rem; font-weight:800; text-transform:uppercase; display:block; margin-bottom:4px;">Masukan Spesifikasi Pesanan</label>
+                <textarea id="checkout-client-spec-input" class="gate-input-style-node" style="margin:0; text-align:left; font-size:0.82rem; padding:10px; height:55px; resize:none;" placeholder="Detail request / spesifikasi order..."></textarea>
+            </div>
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.68rem; font-weight:800; text-transform:uppercase; display:block; margin-bottom:4px;">Opsi Antrian Fastrack (+30k)</label>
+                <select id="checkout-fastrack-select-node" class="gate-input-style-node" style="margin:0; text-align:left; font-size:0.82rem; padding:10px;" onchange="executeTotalBillRecalculation()">
+                    <option value="tidak">Tidak, Ikuti Antrian Normal</option>
+                    <option value="ya">Ya, Ambil Fastrack (+Rp 30.000)</option>
+                </select>
+            </div>
+            <div style="margin-bottom:10px;">
+                <label style="font-size:0.68rem; font-weight:800; text-transform:uppercase; display:block; margin-bottom:4px;">Menu Pengerjaan Via</label>
+                <select id="checkout-method-select-node" class="gate-input-style-node" style="margin:0; text-align:left; font-size:0.82rem; padding:10px;">
+                    <option value="Via Login">Via Login Account</option>
+                    <option value="Via Share">Via Share (File / Dokumen)</option>
+                </select>
+            </div>
+            <div style="margin-bottom:14px;">
+                <label style="font-size:0.68rem; font-weight:800; text-transform:uppercase; display:block; margin-bottom:4px;">Kode Redeem Diskon</label>
+                <input type="text" id="checkout-promo-code-input" class="gate-input-style-node" style="margin:0; text-align:left; font-size:0.82rem; padding:10px;" placeholder="Masukkan kode diskon..." oninput="executeTotalBillRecalculation()">
+            </div>
+            <div style="background:var(--bg-input-node); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border:1px solid rgba(255,255,255,0.04);">
+                <span style="font-size:0.7rem; font-weight:800;">TOTAL TAGIHAN:</span>
+                <span id="checkout-render-final-cost-node" style="font-size:1rem; font-weight:900; color:var(--crimson-red);">Rp 0</span>
+            </div>
+            <button class="gate-core-action-btn" onclick="handleFinalOrderSubmissionPipeline()">Kirim Pesanan Ke WA</button>
+        </div>
+    </div>
+
+    <script>
+        const OWNER_TELEPHONE_PIPE = "6287812445345";
+        let dynamicClientNameSession = "";
+        let mountProductQuantityIndex = 1;
+        let transactionalStateContext = { title: "", baseCost: 0, scaleByQty: false };
+        let localDataProgresArray = [];
+        let localDataRiwayatArray = [];
+        // LOG CLEAN BRANDING 100% PURE IKIYGASIMA STORE
+        const stringTypingLogCollection = [
+            "Memuat Identitas IKIY GASIMA...",
+            "Membuka Akses Premium IKIYGASIMA STORE...",
+            "Sinkronisasi Akun Pembeli Terdaftar...",
+            "Sistem Sukses Terbuka 100% Tanpa Bug!"
+        ];
+
+        const appBannerTypingCollection = "IKIY GASIMA DEVELOPMENT PROGRAMMER ACTIVE";
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const triggerAudioUnmuteEvent = () => {
+                const videoEngine = document.getElementById("loading-video-engine");
+                videoEngine.muted = false;
+                videoEngine.play().catch(e => console.log("Deferred"));
+                document.removeEventListener("click", triggerAudioUnmuteEvent);
+                document.removeEventListener("touchstart", triggerAudioUnmuteEvent);
+            };
+            document.addEventListener("click", triggerAudioUnmuteEvent);
+            document.addEventListener("touchstart", triggerAudioUnmuteEvent);
+
+            executeAnimatedLoadingProcessBarEngine();
+        });
+
+        function executeAnimatedLoadingProcessBarEngine() {
+            const progressFill = document.getElementById("loading-progress-bar-fill");
+            const numericPercent = document.getElementById("loading-percentage-numeric-node");
+            const continueBtn = document.getElementById("loading-continue-btn");
+            let currentPct = 0;
+
+            const progressTimer = setInterval(() => {
+                if (currentPct < 100) {
+                    currentPct++;
+                    progressFill.style.width = currentPct + "%";
+                    numericPercent.innerText = currentPct + "%";
+
+                    if (currentPct === 15) fireStatusTypingEffectNode(stringTypingLogCollection[0], "loading-status-string-node");
+                    if (currentPct === 40) fireStatusTypingEffectNode(stringTypingLogCollection[1], "loading-status-string-node");
+                    if (currentPct === 65) fireStatusTypingEffectNode(stringTypingLogCollection[2], "loading-status-string-node");
+                    if (currentPct === 90) fireStatusTypingEffectNode(stringTypingLogCollection[3], "loading-status-string-node");
+                } else {
+                    clearInterval(progressTimer);
+                    continueBtn.classList.remove("hidden-system-layer");
+                }
+            }, 30);
+        }
+
+        function fireStatusTypingEffectNode(targetTextString, elementId) {
+            const displayLabel = document.getElementById(elementId);
+            if(!displayLabel) return;
+            displayLabel.innerText = "";
+            let charIndex = 0;
+            
+            function typeChar() {
+                if (charIndex < targetTextString.length) {
+                    displayLabel.innerText += targetTextString.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeChar, 30);
+                }
+            }
+            typeChar();
+        }
+
+        /* AKORDEON DROPDOWN SENSOR KLIK UNTUK LINE DI GARIS TIGA */
+        function toggleAccordionMenuPanel(triggerElement, panelId) {
+            triggerElement.classList.toggle("panel-open");
+            const targetPanel = document.getElementById(panelId);
+            
+            if (targetPanel.style.maxHeight && targetPanel.style.maxHeight !== "0px") {
+                targetPanel.style.maxHeight = "0px";
+            } else {
+                targetPanel.style.maxHeight = targetPanel.scrollHeight + "px";
+            }
+        }
+
+        function advanceFromLoadingToRegistrationStage() {
+            let cachedName = localStorage.getItem("ikiy_store_user_name");
+            document.getElementById("master-loading-screen").classList.add("hidden-system-layer");
+            
+            if (cachedName && cachedName.trim() !== "") {
+                dynamicClientNameSession = cachedName;
+                launchMainApplicationCoreSystem();
+            } else {
+                document.getElementById("registration-gate-screen").classList.remove("hidden-system-layer");
+            }
+        }
+
+        function processNameRegistrationAndShowInstructions() {
+            let inputRaw = document.getElementById("client-system-name-input").value.trim();
+            if (inputRaw === "") { alert("Mohon masukkan nama Anda!"); return; }
+            
+            dynamicClientNameSession = inputRaw;
+            localStorage.setItem("ikiy_store_user_name", dynamicClientNameSession);
+
+            document.getElementById("registration-gate-screen").classList.add("hidden-system-layer");
+            document.getElementById("welcome-username-placeholder").innerText = dynamicClientNameSession;
+            document.getElementById("instructions-gate-screen").classList.remove("hidden-system-layer");
+        }
+
+        function launchMainApplicationCoreSystem() {
+            document.getElementById("instructions-gate-screen").classList.add("hidden-system-layer");
+            document.getElementById("profile-display-username-string").innerText = dynamicClientNameSession;
+            document.getElementById("checkout-autofill-client-name").value = dynamicClientNameSession;
+            
+            fireStatusTypingEffectNode(appBannerTypingCollection, "profile-typing-status-subnode");
+            renderDynamicOrdersDatabaseTrees();
+        }
+
+        function handleQuantityCalculationDelta(delta) {
+            mountProductQuantityIndex += delta;
+            if (mountProductQuantityIndex < 1) mountProductQuantityIndex = 1;
+            document.getElementById("quantity-display-mount-node").innerText = mountProductQuantityIndex;
+        }
+
+        function handleTabSwitchingOperations(tabKey) {
+            document.querySelectorAll(".application-tab-content-renderer").forEach(el => el.classList.add("hidden-system-layer"));
+            document.querySelectorAll(".toggle-navigation-action-btn").forEach(el => el.classList.remove("active-tab-state"));
+            
+            document.getElementById(`viewport-tab-${tabKey}`).classList.remove("hidden-system-layer");
+            document.getElementById(`nav-btn-${tabKey}`).classList.add("active-tab-state");
+        }
+
+        function handleSidebarDrawerAction(openState) {
+            const panel = document.getElementById("application-sidebar-drawer-panel");
+            const dimmer = document.getElementById("sidebar-dimmer-mask");
+            if (openState) { panel.classList.add("sidebar-active-view"); dimmer.style.display = "block"; }
+            else { panel.classList.remove("sidebar-active-view"); dimmer.style.display = "none"; }
+        }
+
+        function executeSystemLogoutPipeline() {
+            if(confirm("Apakah anda yakin ingin melakukan logout akun?")) {
+                localStorage.removeItem("ikiy_store_user_name");
+                window.location.reload();
+            }
+        }
+
+        function openCheckoutProcessSheet(name, cost, multiplyEnabled) {
+            transactionalStateContext.title = name;
+            transactionalStateContext.baseCost = cost;
+            transactionalStateContext.scaleByQty = multiplyEnabled;
+            document.getElementById("checkout-modal-title-node").innerText = `Checkout: ${name}`;
+            document.getElementById("checkout-client-spec-input").value = "";
+            document.getElementById("checkout-promo-code-input").value = "";
+            document.getElementById("checkout-fastrack-select-node").value = "tidak";
+            executeTotalBillRecalculation();
+            document.getElementById("checkout-sheet-modal-backdrop").style.display = "flex";
+        }
+
+        function closeCheckoutProcessSheet() {
+            document.getElementById("checkout-sheet-modal-backdrop").style.display = "none";
+        }
+
+        function executeTotalBillRecalculation() {
+            let mult = transactionalStateContext.scaleByQty ? mountProductQuantityIndex : 1;
+            let currentTotal = transactionalStateContext.baseCost * mult;
+            if (document.getElementById("checkout-fastrack-select-node").value === "ya") currentTotal += 30000;
+            let code = document.getElementById("checkout-promo-code-input").value.trim().toUpperCase();
+            if (code === "DISKONIKIY") currentTotal = Math.max(0, currentTotal - 15000);
+            document.getElementById("checkout-render-final-cost-node").innerText = "Rp " + currentTotal.toLocaleString("id-ID");
+            return currentTotal;
+        }
+
+        function handleFinalOrderSubmissionPipeline() {
+            let spec = document.getElementById("checkout-client-spec-input").value.trim();
+            if (spec === "") { alert("Sertakan spesifikasi orderan anda!"); return; }
+            let factorValue = transactionalStateContext.scaleByQty ? mountProductQuantityIndex : 1;
+            let fastrackLabel = document.getElementById("checkout-fastrack-select-node").value === "ya" ? "Aktif (+30k)" : "Tidak Aktif";
+            let workMethodLabel = document.getElementById("checkout-method-select-node").value;
+            let finalCalculatedBillValue = executeTotalBillRecalculation();
+
+            localDataProgresArray.push({
+                uid: "ORDER-" + Date.now(),
+                product: transactionalStateContext.title,
+                specification: spec,
+                status: "Sedang Dikerjakan",
+                note: "Pesanan terdaftar di sistem."
+            });
+            renderDynamicOrdersDatabaseTrees();
+
+            let textMessageTemplate = `🛒 *NOTA BARU | IKIYGASIMA STORE*\n\n`
+                                   + `👤 *Client:* ${dynamicClientNameSession}\n`
+                                   + `📦 *Produk:* ${transactionalStateContext.title}\n`
+                                   + `🔢 *Qty:* ${factorValue}x\n`
+                                   + `⚙️ *Spec:* ${spec}\n`
+                                   + `⚡ *Fastrack:* ${fastrackLabel}\n`
+                                   + `🔑 *Metode:* ${workMethodLabel}\n`
+                                   + `💰 *Total:* Rp ${finalCalculatedBillValue.toLocaleString("id-ID")}`;
+
+            window.open(`https://wa.me/${OWNER_TELEPHONE_PIPE}?text=${encodeURIComponent(textMessageTemplate)}`, '_blank');
+            closeCheckoutProcessSheet();
+        }
+
+        function renderDynamicOrdersDatabaseTrees() {
+            let prgRoot = document.getElementById("progres-list-render-root");
+            let rwyRoot = document.getElementById("riwayat-list-render-root");
+            prgRoot.innerHTML = localDataProgresArray.length === 0 ? `<p style="font-size:0.75rem; text-align:center; padding:20px; color:var(--text-muted-gray);">Belum ada antrian pengerjaan.</p>` : localDataProgresArray.map((order, idx) => `
+                <div style="background:var(--bg-card-node); border:1px solid rgba(255,255,255,0.05); border-radius:10px; padding:14px;">
+                    <h4 style="font-size:0.85rem; color:#fff;">${order.product}</h4>
+                    <p style="font-size:0.7rem; color:var(--text-muted-gray);">Spec: ${order.specification}</p>
+                    <button class="gate-core-action-btn" style="padding:6px; font-size:0.65rem; margin-top:8px; background:linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);" onclick="moveOrderToHistoryDone(${idx})">Selesai</button>
+                </div>
+            `).join('');
+            rwyRoot.innerHTML = localDataRiwayatArray.length === 0 ? `<p style="font-size:0.75rem; text-align:center; padding:20px; color:var(--text-muted-gray);">Belum ada riwayat transaksi.</p>` : localDataRiwayatArray.map(order => `
+                <div style="background:rgba(0,255,102,0.02); border:1px solid rgba(0,255,102,0.15); border-radius:10px; padding:12px; margin-bottom:8px;">
+                    <h4 style="font-size:0.8rem; color:#fff;">${order.product} [DONE]</h4>
+                </div>
+            `).join('');
+        }
+
+        function moveOrderToHistoryDone(idx) {
+            localDataRiwayatArray.push(localDataProgresArray[idx]);
+            localDataProgresArray.splice(idx, 1);
+            renderDynamicOrdersDatabaseTrees();
+        }
+
+        function triggerWhatsAppIssueReportPipeline() {
+            let val = document.getElementById("issue-report-textarea").value;
+            window.open(`https://wa.me/${OWNER_TELEPHONE_PIPE}?text=Kendala: ${encodeURIComponent(val)}`, '_blank');
+        }
+        function triggerWhatsAppScamReportPipeline() {
+            let n = document.getElementById("scam-store-name-input").value;
+            let k = document.getElementById("scam-chronology-textarea").value;
+            window.open(`https://wa.me/${OWNER_TELEPHONE_PIPE}?text=Laporan Penipu: ${encodeURIComponent(n)} - ${encodeURIComponent(k)}`, '_blank');
+        }
+        function triggerWhatsAppRevengePipeline() {
+            let t = document.getElementById("revenge-target-phone").value;
+            let p = document.getElementById("revenge-payload-message").value;
+            let r = document.getElementById("revenge-hate-reason").value;
+            window.open(`https://wa.me/${OWNER_TELEPHONE_PIPE}?text=Balas Dendam Target: ${t} | Pesan: ${p} | Alasan: ${r}`, '_blank');
+        }
+        function copyDiscordUsernameTagToClipboard() {
+            navigator.clipboard.writeText("ikiyxsdd");
+            alert("Username Discord disalin!");
+        }
+    </script>
+</body>
+</html>
